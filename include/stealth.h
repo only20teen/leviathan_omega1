@@ -1,0 +1,1 @@
+// LEVIATHAN Ω — stealth.h

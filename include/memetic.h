@@ -1,0 +1,1 @@
+// LEVIATHAN Ω — memetic.h

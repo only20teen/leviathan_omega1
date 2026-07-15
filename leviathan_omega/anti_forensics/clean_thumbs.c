@@ -1,0 +1,1 @@
+// clean_thumbs.c 
