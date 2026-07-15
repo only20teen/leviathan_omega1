@@ -1,0 +1,1 @@
+// LEVIATHAN Ω — economic.h

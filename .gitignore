@@ -1,0 +1,32 @@
+# Build artifacts
+*.o
+*.obj
+*.dll
+*.exe
+*.so
+*.dylib
+*.bin
+*.sys
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Forge
+forge/lv14_*.c
+forge/lv14_*.dll
+
+# Temp
+/tmp/
+*.tmp
+*.log
+
+# Signatures
+signatures/*.bin
