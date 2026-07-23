@@ -11,9 +11,10 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 void lv_role_necromancer(void) {
-    u64 now = GetTickCount64();
+    u64 now = lv_plat_now_ms();
 
     u8 note[64];
     u32 p = 0;

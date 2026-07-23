@@ -9,6 +9,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 static u8  g_mm_state[32];
 static u8  g_mm_initialized;
@@ -17,7 +18,7 @@ static u32 g_mm_phase;
 static void mm_seed(void) {
     if (g_mm_initialized) return;
     for (u32 i = 0; i < sizeof(g_mm_state); i++) {
-        g_mm_state[i] = (u8)(__rdtsc() >> (i & 7)) + (u8)i;
+        g_mm_state[i] = (u8)(lv_plat_now_ns() >> (i & 7)) + (u8)i;
     }
     g_mm_initialized = 1;
 }
@@ -42,7 +43,7 @@ static void mm_mutate(void) {
             break;
         case 2:
             /* Header tag flip: XOR a 4-byte window with RDTSC low. */
-            *(u32 *)(g_mm_state) ^= (u32)__rdtsc();
+            *(u32 *)(g_mm_state) ^= (u32)lv_plat_now_ns();
             break;
         case 3:
             /* Hash fold: feed state through SHA3 and copy first 32 bytes

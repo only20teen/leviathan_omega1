@@ -10,6 +10,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 static u8  g_behemoth_armed;
 static u64 g_behemoth_last_arm;
@@ -21,15 +22,15 @@ void lv_role_behemoth(void) {
     if (lv_c2_recv(&cmd, &cmd_len) && cmd && cmd_len >= 4) {
         if (*(u32 *)cmd == 0x4248454D) {       /* "BHEM" */
             g_behemoth_armed     = 1;
-            g_behemoth_last_arm  = GetTickCount64();
+            g_behemoth_last_arm  = lv_plat_now_ms();
         }
-        HeapFree(GetProcessHeap(), 0, cmd);
+        free(cmd);
     }
 
     if (!g_behemoth_armed) return;
 
     /* Auto-disarm after 2 minutes since last arm — safety cap. */
-    u64 now = GetTickCount64();
+    u64 now = lv_plat_now_ms();
     if (now - g_behemoth_last_arm > 2 * 60 * 1000) {
         g_behemoth_armed = 0;
         return;

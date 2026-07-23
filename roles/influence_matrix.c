@@ -12,6 +12,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 #define IM_N 8
 
@@ -25,7 +26,7 @@ static void im_seed(void) {
     g_im_init = 1;
     for (u32 i = 0; i < IM_N; i++) {
         for (u32 j = 0; j < IM_N; j++) {
-            u64 t = __rdtsc();
+            u64 t = lv_plat_now_ns();
             g_im_adj[i][j] = (float)((t >> (i + j)) & 0xF) / 16.0f;
         }
         g_im_central[i] = 1.0f / (float)IM_N;
