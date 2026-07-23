@@ -8,26 +8,38 @@
 
 #define _GNU_SOURCE
 
-#include <winsock2.h>
-#include <ws2tcpip.h>
-#include <windows.h>
-#include <winternl.h>
-#include <intrin.h>
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <time.h>
 #include <math.h>
-#include <shlobj.h>
-#include <psapi.h>
-#include <tlhelp32.h>
-#include <winhttp.h>
-#include <time.h>
-#include <sys/timeb.h>
 
-#pragma comment(lib, "ws2_32.lib")
-#pragma comment(lib, "ntdll.lib")
-#pragma comment(lib, "advapi32.lib")
+#if defined(_WIN32) || defined(_WIN64)
+  #include <winsock2.h>
+  #include <ws2tcpip.h>
+  #include <windows.h>
+  #include <winternl.h>
+  #include <intrin.h>
+  #include <shlobj.h>
+  #include <psapi.h>
+  #include <tlhelp32.h>
+  #include <winhttp.h>
+  #include <sys/timeb.h>
+
+  #pragma comment(lib, "ws2_32.lib")
+  #pragma comment(lib, "ntdll.lib")
+  #pragma comment(lib, "advapi32.lib")
+#else
+  /* POSIX fallbacks so the pure-C modules (crypto, darkmath, math, etc.)
+   * compile and syntax-check on Linux/macOS and in CI without a Windows SDK. */
+  #include <stdint.h>
+  #include <stdbool.h>
+  #include <sys/time.h>
+
+  #ifndef ExitProcess
+  #define ExitProcess(x) exit((x))
+  #endif
+#endif
 
 /* ═══════ BASE TYPES ═══════ */
 typedef unsigned char       u8;
@@ -556,7 +568,16 @@ void    inj_process_hollowing(u8 *payload, u32 size);
 void    inj_doppelganging(u8 *payload, u32 size);
 
 /* ═══════ UTILITY MACROS ═══════ */
-#define LV_ZERO_MEM(p, s)   SecureZeroMemory(p, s)
+#if defined(_WIN32) || defined(_WIN64)
+  #define LV_ZERO_MEM(p, s)   SecureZeroMemory((p), (s))
+#else
+  /* Volatile memset to defeat dead-store elimination on compilers without one. */
+  static inline void lv_secure_zero(void *p, size_t s) {
+      volatile unsigned char *vp = (volatile unsigned char *)p;
+      while (s--) *vp++ = 0;
+  }
+  #define LV_ZERO_MEM(p, s)   lv_secure_zero((p), (s))
+#endif
 #define LV_HASH_SIZE        SHA3_512_BYTES
 #define LV_ASSERT(x)        if(!(x)) { lv_self_destruct(); }
 #define lv_hash             sha3_512
