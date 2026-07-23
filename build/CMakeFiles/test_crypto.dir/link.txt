@@ -1,1 +1,1 @@
-/usr/bin/cc -O3 -DNDEBUG -Wl,--gc-sections CMakeFiles/test_crypto.dir/tests/test_crypto.c.o -o test_crypto  libleviathan.a -lsodium 
+/usr/bin/cc -g -Wl,--gc-sections CMakeFiles/test_crypto.dir/tests/test_crypto.c.o -o test_crypto  libleviathan.a -lsodium 

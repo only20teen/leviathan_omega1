@@ -6,5 +6,5 @@ C_DEFINES =
 
 C_INCLUDES = -I/home/user/workspace/leviathan_omega1/include -I/home/user/workspace/leviathan_omega1/network -I/home/user/workspace/leviathan_omega1/network/transports
 
-C_FLAGS = -O3 -DNDEBUG -O2 -ffunction-sections -fdata-sections -Wall -Wextra -Wno-unused-parameter -Wno-unused-function -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-result -std=gnu11
+C_FLAGS = -g -O2 -ffunction-sections -fdata-sections -Wall -Wextra -Wno-unused-parameter -Wno-unused-function -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-result -std=gnu11
 
