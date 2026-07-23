@@ -1,6 +1,25 @@
 // abyss_gate.c — активация LEVIATHAN ABYSS на уровне кремния
 // Исполняется при старте, до загрузки ОС (например, из UEFI-приложения)
+//
+// NOTE: this is a pre-OS UEFI stub. PHYS_TO_VIRT (a Linux-kernel macro) and
+// __writemsr (an MSVC/x86 intrinsic) do not exist in Linux userspace, so on
+// a hosted Linux build the activation paths below are no-ops. The real
+// implementation belongs in a UEFI/STAGE1 build target (see THREAT_MODEL.md).
+// These stubs let the file compile clean under -Wall -Wextra so the Linux
+// build stays green; unleash_abyss() is currently unreferenced.
 #include <stdint.h>
+#include <stddef.h>
+
+#if defined(__linux__) && !defined(__KERNEL__)
+  /* Linux userspace: stub out the kernel/MSVC-only symbols. */
+  static inline volatile void *PHYS_TO_VIRT(uint64_t phys) {
+      (void)phys; return NULL;          /* would need /dev/mem mmap; out of scope here */
+  }
+  static inline void __writemsr(unsigned int msr, uint64_t val) {
+      (void)msr; (void)val;             /* needs ring-0 / WRMSR; unavailable userspace */
+  }
+  #define LV_ABYSS_HOSTED_STUB 1
+#endif
 
 // Адреса в физической памяти для управления DFM-регистрами (утекли из Intel)
 #define DFM_CTL_PHYS  0xFED000A0  // undocumented
