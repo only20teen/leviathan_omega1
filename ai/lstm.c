@@ -50,7 +50,7 @@
 typedef uint16_t fp16_t;
 
 static fp16_t fp32_to_fp16(float v) {
-    uint32_t x = *(uint32_t*)&v;
+    uint32_t x; memcpy(&x, &v, sizeof x);
     uint32_t sign = (x >> 16) & 0x8000;
     int32_t exp = ((x >> 23) & 0xff) - 127 + 15;
     uint32_t mant = (x >> 13) & 0x3ff;
@@ -64,7 +64,7 @@ static float fp16_to_fp32(fp16_t v) {
     int32_t exp = ((v >> 10) & 0x1f) - 15 + 127;
     uint32_t mant = (v & 0x3ff) << 13;
     uint32_t bits = sign | (exp << 23) | mant;
-    return *(float*)&bits;
+    float f; memcpy(&f, &bits, sizeof f); return f;
 }
 
 /* ─── ROTARY POSITION EMBEDDING ───────────────────── */
@@ -151,12 +151,20 @@ typedef struct {
     float scale;
 } attn_layer_t;
 
+/* Forward decl: ai_lstm_forward is defined below but called earlier by
+ * beam_search (line ~343) and ai_lstm_forward_fp16 (line ~367). Without it
+ * both callers get -Wimplicit-function-declaration and the call signature
+ * is inferred as void(...) — UB if the real signature differs. */
+void ai_lstm_forward(const float *seq, int seq_len, int batch,
+                     float *out, int *out_len);
+
 static void self_attention(attn_layer_t *attn, const float *seq, int L,
                            float *context) {
     int H=LSTM_HIDDEN, d=LSTM_ATTN_DIM, heads=LSTM_ATTN_HEADS;
     float *Q = malloc(L*heads*d*sizeof(float));
     float *K = malloc(L*heads*d*sizeof(float));
     float *V = malloc(L*heads*d*sizeof(float));
+    if (!Q || !K || !V) { free(Q); free(K); free(V); return; }
     /* Linear projections */
     for (int t=0; t<L; t++) {
         const float *x = seq + t*H;
@@ -340,7 +348,7 @@ static void beam_search(const float *encoder_context, int max_len,
         for (int b=0; b<beam_width; b++) {
             if (beams[b].score == -INFINITY) continue;
             float out[LSTM_IN_DIM];
-            ai_lstm_forward(beams[b].sequence, beams[b].length, 1, out, NULL);
+            ai_lstm_forward(&beams[b].sequence[0][0], beams[b].length, 1, out, NULL);
             for (int v=0; v<LSTM_IN_DIM && cand_count<LSTM_BEAM_WIDTH*LSTM_IN_DIM; v++) {
                 candidates[cand_count] = beams[b];
                 candidates[cand_count].sequence[t][v] = 1.0f;
@@ -368,6 +376,7 @@ void ai_lstm_forward_fp16(const fp16_t *seq, int seq_len, fp16_t *out) {
     int D=LSTM_IN_DIM;
     float *f32_in = malloc(seq_len*D*sizeof(float));
     float *f32_out = malloc(seq_len*D*sizeof(float));
+    if (!f32_in || !f32_out) { free(f32_in); free(f32_out); return; }
     for (int i=0; i<seq_len*D; i++) f32_in[i] = fp16_to_fp32(seq[i]);
     ai_lstm_forward(f32_in, seq_len, 1, f32_out, NULL);
     for (int i=0; i<seq_len*D; i++) out[i] = fp32_to_fp16(f32_out[i] * v5.loss_scale);
