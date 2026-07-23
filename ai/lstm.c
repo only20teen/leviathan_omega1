@@ -468,9 +468,13 @@ void ai_lstm_forward(const float *seq, int seq_len, int batch,
         memcpy(hidden_sequence+t*H, h_cur, H*sizeof(float));
     }
 
-    /* Self-attention over hidden sequence */
-    float context[LSTM_HIDDEN];
-    self_attention(&v5.attn, hidden_sequence, seq_len, context);
+    /* Self-attention over hidden sequence.
+     * context must hold seq_len*LSTM_ATTN_HEADS*LSTM_ATTN_DIM floats (heads*d
+     * = 8*64 = 512 per step), NOT LSTM_HIDDEN (128) — the old sizing was a
+     * 4x OOB write for any seq_len>=1. */
+    int ctx_n = seq_len * LSTM_ATTN_HEADS * LSTM_ATTN_DIM;
+    float *context = malloc(ctx_n * sizeof(float));
+    if (context) self_attention(&v5.attn, hidden_sequence, seq_len, context);
 
     /* Output */
     if (out) {
@@ -481,6 +485,7 @@ void ai_lstm_forward(const float *seq, int seq_len, int batch,
     memcpy(v5.h[LSTM_LAYERS-1], hidden_sequence+(seq_len-1)*H, H*sizeof(float));
     memcpy(v5.c[LSTM_LAYERS-1], hidden_sequence+(seq_len-1)*H, H*sizeof(float)); /* approximation */
 
+    free(context);
     free(hidden_sequence);
 }
 
