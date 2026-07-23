@@ -8,6 +8,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 #define EV_POP         16
 #define EV_CHROMO       8
@@ -19,7 +20,7 @@ static EvIndiv g_ev_pop[EV_POP];
 static u8      g_ev_initialized;
 
 static void ev_rand_fill(u8 *out, u32 n) {
-    for (u32 i = 0; i < n; i++) out[i] = (u8)(__rdtsc() + i * 31);
+    for (u32 i = 0; i < n; i++) out[i] = (u8)(lv_plat_now_ns() + i * 31);
 }
 
 static float ev_evaluate(const u8 *gene) {
@@ -40,8 +41,8 @@ void lv_role_evolution(void) {
 
     float sum_fit = 0.0f;
     for (u32 i = 0; i < EV_POP; i++) sum_fit += g_ev_pop[i].fitness + 0.01f;
-    float roll_a = (float)((__rdtsc() % 65536) / 65536.0) * sum_fit;
-    float roll_b = (float)((__rdtsc() % 65536) / 65536.0) * sum_fit;
+    float roll_a = (float)((lv_plat_now_ns() % 65536) / 65536.0) * sum_fit;
+    float roll_b = (float)((lv_plat_now_ns() % 65536) / 65536.0) * sum_fit;
     int parent_a = 0, parent_b = 0; float acc = 0.0f;
     for (u32 i = 0; i < EV_POP; i++) {
         acc += g_ev_pop[i].fitness + 0.01f;
@@ -49,15 +50,15 @@ void lv_role_evolution(void) {
         if (parent_b == 0 && acc >= roll_b) parent_b = (int)i;
     }
 
-    u32 split = (__rdtsc() % (EV_CHROMO - 1)) + 1;
+    u32 split = (lv_plat_now_ns() % (EV_CHROMO - 1)) + 1;
     u8 children[2][EV_CHROMO];
     for (u32 i = 0; i < EV_CHROMO; i++) {
         children[0][i] = (i < split) ? g_ev_pop[parent_a].gene[i]
                                       : g_ev_pop[parent_b].gene[i];
         children[1][i] = (i < split) ? g_ev_pop[parent_b].gene[i]
                                       : g_ev_pop[parent_a].gene[i];
-        if ((__rdtsc() & 0xFFFF) < EV_MUTATION_P) children[0][i] ^= (u8)__rdtsc();
-        if ((__rdtsc() & 0xFFFF) < EV_MUTATION_P) children[1][i] ^= (u8)__rdtsc();
+        if ((lv_plat_now_ns() & 0xFFFF) < EV_MUTATION_P) children[0][i] ^= (u8)lv_plat_now_ns();
+        if ((lv_plat_now_ns() & 0xFFFF) < EV_MUTATION_P) children[1][i] ^= (u8)lv_plat_now_ns();
     }
 
     int worst[2] = { -1, -1 };

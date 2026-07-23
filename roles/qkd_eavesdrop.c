@@ -11,6 +11,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 #define QKD_BITS 1024
 
@@ -43,7 +44,7 @@ void lv_role_qkd_eavesdrop(void) {
     p += 4;
     *(u32 *)(digest + p) = (u32)(qber * 1e6);     /* parts-per-million */
     p += 4;
-    *(u64 *)(digest + p) = GetTickCount64();
+    *(u64 *)(digest + p) = lv_plat_now_ms();
     p += 8;
     lv_c2_send(digest, p);
 }

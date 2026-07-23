@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void dv_coap(void){SOCKET s=socket(AF_INET,SOCK_DGRAM,0);u8 disc[]={0x40,1,0,0,0,0,0,0,0xB0,0x2E,0x77,0x65,0x6C,0x6C,0x2D,0x6B,0x6E,0x6F,0x77,0x6E,4,0x63,0x6F,0x72,0x65};for(int i=1;i<255;i++){char ip[16];snprintf(ip,16,"192.168.1.%d",i);struct sockaddr_in a={AF_INET,htons(5683)};a.sin_addr.s_addr=inet_addr(ip);sendto(s,(char*)disc,sizeof(disc),0,(struct sockaddr*)&a,sizeof(a));}closesocket(s);}

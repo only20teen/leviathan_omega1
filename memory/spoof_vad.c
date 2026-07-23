@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void mf_spoof_vad(void){u8*a=(u8*)VirtualAlloc((void*)0x20000000,0x10000,MEM_COMMIT|MEM_RESERVE,PAGE_NOACCESS);if(!a)return;MEMORY_BASIC_INFORMATION mbi;VirtualQuery(a,&mbi,sizeof(mbi));VirtualFree(a,0,MEM_RELEASE);a=(u8*)VirtualAlloc((void*)0x20000000,0x10000,MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE);for(u32 i=0;i<0x10000;i++)a[i]=(u8)(__rdtsc()&0xFF);DWORD old;VirtualProtect(a,0x10000,PAGE_EXECUTE_READ,&old);}

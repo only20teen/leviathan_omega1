@@ -30,3 +30,4 @@ forge/lv14_*.dll
 
 # Signatures
 signatures/*.bin
+build/

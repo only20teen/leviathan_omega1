@@ -8,26 +8,47 @@
 
 #define _GNU_SOURCE
 
-#include <winsock2.h>
-#include <ws2tcpip.h>
-#include <windows.h>
-#include <winternl.h>
-#include <intrin.h>
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <time.h>
 #include <math.h>
-#include <shlobj.h>
-#include <psapi.h>
-#include <tlhelp32.h>
-#include <winhttp.h>
-#include <time.h>
-#include <sys/timeb.h>
 
-#pragma comment(lib, "ws2_32.lib")
-#pragma comment(lib, "ntdll.lib")
-#pragma comment(lib, "advapi32.lib")
+#ifdef _WIN32
+  #include <winsock2.h>
+  #include <ws2tcpip.h>
+  #include <windows.h>
+  #include <winternl.h>
+  #include <intrin.h>
+  #include <shlobj.h>
+  #include <psapi.h>
+  #include <tlhelp32.h>
+  #include <winhttp.h>
+  #include <sys/timeb.h>
+  #pragma comment(lib, "ws2_32.lib")
+  #pragma comment(lib, "ntdll.lib")
+  #pragma comment(lib, "advapi32.lib")
+#else
+  /* Linux/macOS platform shim — see platform.h / platform/linux.c */
+  #include <sys/types.h>
+  #include <sys/socket.h>
+  #include <netinet/in.h>
+  #include <arpa/inet.h>
+  #include <unistd.h>
+  #include <sys/time.h>
+#endif
+
+/* libsodium is used on both platforms for crypto size constants and RNG. */
+#include <sodium.h>
+
+#ifndef _WIN32
+/* Windows socket handle is a typedef; on POSIX it's an int fd. Provide a
+   compatibility alias so callers that use the SOCKET name still compile. */
+typedef int SOCKET;
+#define INVALID_SOCKET (-1)
+#define SOCKET_ERROR   (-1)
+#endif
 
 /* ═══════ BASE TYPES ═══════ */
 typedef unsigned char       u8;
@@ -50,21 +71,26 @@ typedef signed long long    i64;
 #define LV_MAX_PAYLOAD      0x100000
 #define LV_MAGIC            0x1E1F1A2Au     /* state-canary (teensy.c)        */
 
-/* ═══════ POST-QUANTUM CRYPTO SIZES ═══════ */
-#define KYBER_PUBLICKEYBYTES    1568
-#define KYBER_SECRETKEYBYTES    3168
-#define KYBER_CIPHERTEXTBYTES   1568
-#define KYBER_SSBYTES           32
+/* ═══════ CRYPTO SIZES ════════════════════════════════════════════════════════
+ * Honest crypto: backed by libsodium. The legacy "Kyber/Dilithium/SPHINCS+"
+ * names below are kept ONLY as API surface for existing callers; their
+ * implementations are libsodium (crypto_kx / crypto_sign_ed25519 / secretbox).
+ * See core/crypto.c and THREAT_MODEL.md. Not post-quantum — see status table.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+#define KYBER_PUBLICKEYBYTES    crypto_kx_PUBLICKEYBYTES   /* 32  */
+#define KYBER_SECRETKEYBYTES    crypto_kx_SECRETKEYBYTES   /* 32  */
+#define KYBER_CIPHERTEXTBYTES   crypto_kx_SESSIONKEYBYTES  /* 32  */
+#define KYBER_SSBYTES           crypto_kx_SESSIONKEYBYTES  /* 32  */
 
-#define DILITHIUM_PUBLICKEYBYTES    2592
-#define DILITHIUM_SECRETKEYBYTES    4896
-#define DILITHIUM_SIGBYTES          4595
+#define DILITHIUM_PUBLICKEYBYTES  crypto_sign_PUBLICKEYBYTES  /* 32  */
+#define DILITHIUM_SECRETKEYBYTES  crypto_sign_SECRETKEYBYTES /* 64  */
+#define DILITHIUM_SIGBYTES        crypto_sign_BYTES         /* 64  */
 #define DILITHIUM_K                 8
 #define DILITHIUM_L                 7
 
-#define SPHINCS_PUBLICKEYBYTES      64
-#define SPHINCS_SECRETKEYBYTES     128
-#define SPHINCS_SIGBYTES         29785
+#define SPHINCS_PUBLICKEYBYTES   crypto_sign_PUBLICKEYBYTES  /* 32  */
+#define SPHINCS_SECRETKEYBYTES   crypto_sign_SECRETKEYBYTES  /* 64  */
+#define SPHINCS_SIGBYTES         crypto_sign_BYTES          /* 64  */
 
 #define SHA3_256_BYTES              32
 #define SHA3_512_BYTES              64
