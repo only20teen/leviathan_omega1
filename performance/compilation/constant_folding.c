@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — performance/compilation/constant_folding.c
+#include "../include/leviathan.h"
+// performance/compilation/constant_folding.c

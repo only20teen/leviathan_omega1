@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/exotic/pos_terminal.c
+#include "../../include/leviathan.h"
+// devices/exotic/pos_terminal.c — Device-specific attack module

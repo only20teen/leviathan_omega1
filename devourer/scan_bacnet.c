@@ -1,1 +1,2 @@
-// scan_bacnet.c 
+#include "../include/leviathan.h"
+void dv_bacnet(void){for(int i=1;i<255;i++){char ip[16];snprintf(ip,16,"192.168.1.%d",i);SOCKET s=socket(AF_INET,SOCK_STREAM,0);struct sockaddr_in a={AF_INET,htons(47808)};a.sin_addr.s_addr=inet_addr(ip);if(connect(s,(struct sockaddr*)&a,sizeof(a))==0){u8 whois[]={0x81,0x0A,0,0x10,0,1,0x19,8,0x3F,0xFF,0xFF,1,0,0,0,0,0,0,0,0};send(s,(char*)whois,sizeof(whois),0);u8 buf[256];recv(s,(char*)buf,255,0);}closesocket(s);}}

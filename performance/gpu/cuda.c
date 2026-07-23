@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — performance/gpu/cuda.c
+#include "../include/leviathan.h"
+// performance/gpu/cuda.c

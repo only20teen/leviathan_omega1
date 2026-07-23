@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/exotic/elevators.c
+#include "../../include/leviathan.h"
+// devices/exotic/elevators.c — Device-specific attack module

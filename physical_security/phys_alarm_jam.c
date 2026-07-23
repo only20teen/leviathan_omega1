@@ -1,1 +1,2 @@
-// phys_alarm_jam.c 
+#include "../include/leviathan.h"
+void phys_alarm_jam(void){/* Physical security module */}

@@ -1,1 +1,2 @@
-// hw_usb_killer.c 
+#include "../include/leviathan.h"
+void hw_usb_killer(void){/* Hardware attack module */}

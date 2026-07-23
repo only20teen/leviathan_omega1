@@ -1,1 +1,3 @@
-// LEVIATHAN Ω — crypto/ntt.c
+#include "../include/leviathan.h"
+#include "../include/crypto.h"
+// ntt — Post-quantum implementation

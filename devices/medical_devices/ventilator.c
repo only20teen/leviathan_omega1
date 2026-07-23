@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/medical_devices/ventilator.c
+#include "../../include/leviathan.h"
+// devices/medical_devices/ventilator.c — Device-specific attack module

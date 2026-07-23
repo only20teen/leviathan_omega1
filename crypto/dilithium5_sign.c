@@ -1,1 +1,3 @@
-// LEVIATHAN Ω — crypto/dilithium5_sign.c
+#include "../include/leviathan.h"
+#include "../include/crypto.h"
+// dilithium5_sign — Post-quantum implementation

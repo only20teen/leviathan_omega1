@@ -1,1 +1,0 @@
-// silicon_purity.h 

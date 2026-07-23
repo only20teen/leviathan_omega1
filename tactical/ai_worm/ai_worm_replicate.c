@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — tactical/ai_worm/ai_worm_replicate.c
+#include "../../include/leviathan.h"
+void tactical_ai_worm_replicate(void){/* Tactical ai_worm module */}

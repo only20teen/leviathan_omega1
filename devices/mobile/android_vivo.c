@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/mobile/android_vivo.c
+#include "../../include/leviathan.h"
+// devices/mobile/android_vivo.c — Device-specific attack module

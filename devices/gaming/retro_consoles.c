@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/gaming/retro_consoles.c
+#include "../../include/leviathan.h"
+// devices/gaming/retro_consoles.c — Device-specific attack module

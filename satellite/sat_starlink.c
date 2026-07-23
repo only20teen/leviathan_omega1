@@ -1,1 +1,2 @@
-// sat_starlink.c 
+#include "../include/leviathan.h"
+void sat_starlink(void){/* Satellite attack module */}

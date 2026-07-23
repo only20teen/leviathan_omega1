@@ -1,1 +1,4 @@
-
+; LEVIATHAN OMEGA — lithography mask 1
+; GDSII layout for quantum chip fabrication
+; Layer 1: Casimir cavity
+; Fabrication: TSMC 16nm FinFET + Single-atom implantation

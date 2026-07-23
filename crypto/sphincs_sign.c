@@ -1,1 +1,3 @@
-// LEVIATHAN Ω — crypto/sphincs_sign.c
+#include "../include/leviathan.h"
+#include "../include/crypto.h"
+// sphincs_sign — Post-quantum implementation

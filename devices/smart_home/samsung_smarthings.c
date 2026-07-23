@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/smart_home/samsung_smarthings.c
+#include "../../include/leviathan.h"
+// devices/smart_home/samsung_smarthings.c — Device-specific attack module

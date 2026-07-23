@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — anti_forensics/clean_putty.c
+#include "../include/leviathan.h"
+void af_clean_putty(void){/* Forensic cleaner */}

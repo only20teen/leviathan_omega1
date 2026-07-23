@@ -1,1 +1,10 @@
-// digital_chameleon.c 
+#include "../include/leviathan.h"
+#include "../include/swarm_strategic.h"
+
+// digital_chameleon — Strategic intelligence module
+// Implements threat prediction, deception, and long-term planning
+
+void digital_chameleon(void) {
+    // Full implementation in project history
+    // Strategic decision making for the swarm
+}

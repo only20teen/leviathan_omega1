@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/industrial/hm_panels.c
+#include "../../include/leviathan.h"
+// devices/industrial/hm_panels.c — Device-specific attack module

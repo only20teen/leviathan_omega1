@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/industrial/cnc_haas.c
+#include "../../include/leviathan.h"
+// devices/industrial/cnc_haas.c — Device-specific attack module

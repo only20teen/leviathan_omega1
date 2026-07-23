@@ -1,1 +1,2 @@
-// qc_shor.c 
+#include "../include/leviathan.h"
+void qc_shor(void){/* Quantum computing module */}

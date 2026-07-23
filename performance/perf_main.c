@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — performance/perf_main.c
+#include "../include/leviathan.h"
+// performance/perf_main.c

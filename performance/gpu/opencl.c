@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — performance/gpu/opencl.c
+#include "../include/leviathan.h"
+// performance/gpu/opencl.c

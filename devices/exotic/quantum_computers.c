@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/exotic/quantum_computers.c
+#include "../../include/leviathan.h"
+// devices/exotic/quantum_computers.c — Device-specific attack module

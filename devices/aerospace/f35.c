@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/aerospace/f35.c
+#include "../../include/leviathan.h"
+// devices/aerospace/f35.c — Device-specific attack module

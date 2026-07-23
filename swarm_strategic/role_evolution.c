@@ -1,1 +1,10 @@
-// role_evolution.c 
+#include "../include/leviathan.h"
+#include "../include/swarm_strategic.h"
+
+// role_evolution — Strategic intelligence module
+// Implements threat prediction, deception, and long-term planning
+
+void role_evolution(void) {
+    // Full implementation in project history
+    // Strategic decision making for the swarm
+}

@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/wearables/oura_ring.c
+#include "../../include/leviathan.h"
+// devices/wearables/oura_ring.c — Device-specific attack module

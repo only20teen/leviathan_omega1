@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — tactical/lots/lots_firebase.c
+#include "../../include/leviathan.h"
+void tactical_lots_firebase(void){/* Tactical lots module */}

