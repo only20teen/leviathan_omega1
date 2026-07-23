@@ -1,1 +1,2 @@
-// ci_railway.c 
+#include "../include/leviathan.h"
+void ci_railway(void){/* Critical infrastructure module */}

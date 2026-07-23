@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — performance/compilation/inlining.c
+#include "../include/leviathan.h"
+// performance/compilation/inlining.c

@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/wearables/garmin.c
+#include "../../include/leviathan.h"
+// devices/wearables/garmin.c — Device-specific attack module

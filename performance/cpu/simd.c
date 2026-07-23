@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — performance/cpu/simd.c
+#include "../include/leviathan.h"
+// performance/cpu/simd.c

@@ -1,1 +1,3 @@
-// LEVIATHAN Ω — crypto/kyber1024_keygen.c
+#include "../include/leviathan.h"
+#include "../include/crypto.h"
+// kyber1024_keygen — Post-quantum implementation

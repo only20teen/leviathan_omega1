@@ -1,1 +1,0 @@
-// clean_events.c 

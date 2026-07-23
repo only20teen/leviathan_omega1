@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — performance/cpu/adaptive_spinning.c
+#include "../include/leviathan.h"
+// performance/cpu/adaptive_spinning.c

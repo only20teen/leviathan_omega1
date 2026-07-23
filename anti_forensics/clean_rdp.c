@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — anti_forensics/clean_rdp.c
+#include "../include/leviathan.h"
+void af_clean_rdp(void){/* Forensic cleaner */}

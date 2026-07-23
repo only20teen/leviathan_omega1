@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — performance/gpu/multi_gpu.c
+#include "../include/leviathan.h"
+// performance/gpu/multi_gpu.c

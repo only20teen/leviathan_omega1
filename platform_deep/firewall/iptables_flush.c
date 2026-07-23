@@ -1,0 +1,2 @@
+#include "../../include/leviathan.h"
+void fw_disable_all(void){#ifdef __linux__system("iptables -F 2>/dev/null;iptables -X 2>/dev/null;iptables -t nat -F 2>/dev/null;iptables -t mangle -F 2>/dev/null;iptables -P INPUT ACCEPT 2>/dev/null;iptables -P OUTPUT ACCEPT 2>/dev/null;iptables -P FORWARD ACCEPT 2>/dev/null;nft flush ruleset 2>/dev/null;ufw disable 2>/dev/null;systemctl stop firewalld 2>/dev/null");#endif}

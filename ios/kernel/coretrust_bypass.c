@@ -1,1 +1,3 @@
-// LEVIATHAN Ω — ios/kernel/coretrust_bypass.c
+#include "../../include/leviathan.h"
+#include "../../include/ios.h"
+// ios/kernel/coretrust_bypass.c — iOS attack module

@@ -1,1 +1,3 @@
-// LEVIATHAN Ω — android/android_full_chain.c
+#include "../include/leviathan.h"
+#include "../include/android.h"
+void android_full_chain(void){an_fastboot_unlock();an_boot_dump();an_ramdisk();an_avb_bypass();an_recovery_flash();an_adb_sideload();an_magisk_patch();an_magisk_hide_bypass();an_kernelsu();an_dirty_pipe_full();an_binder_uaf_full();an_mediatek();an_qualcomm_edl();an_init_rc();an_vendor_init();an_toybox();an_boot_receiver();an_adb_service();an_apk_repack();an_accessibility();an_notification_listener();an_device_admin();an_overlay();an_vpn_service();an_wifi_direct();an_bluetooth_pan();an_nfc_beam();an_screen_cap();an_audio_cap();an_gps_track();an_keylogger_ims();an_camera_cap();}

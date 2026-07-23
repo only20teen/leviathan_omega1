@@ -1,1 +1,0 @@
-// wmi_exec.c 

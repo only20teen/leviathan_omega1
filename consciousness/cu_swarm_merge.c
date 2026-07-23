@@ -1,1 +1,2 @@
-// cu_swarm_merge.c 
+#include "../include/leviathan.h"
+// consciousness/cu_swarm_merge.c — Leviathan Omega

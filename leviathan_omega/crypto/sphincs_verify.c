@@ -1,1 +1,0 @@
-// sphincs_verify.c 

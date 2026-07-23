@@ -1,1 +1,4 @@
-
+; LEVIATHAN OMEGA — lithography mask 4
+; GDSII layout for quantum chip fabrication
+; Layer 4: SPAD detector
+; Fabrication: TSMC 16nm FinFET + Single-atom implantation

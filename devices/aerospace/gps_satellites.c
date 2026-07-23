@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/aerospace/gps_satellites.c
+#include "../../include/leviathan.h"
+// devices/aerospace/gps_satellites.c — Device-specific attack module

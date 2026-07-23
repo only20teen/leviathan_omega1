@@ -1,1 +1,3 @@
-// LEVIATHAN Ω — crypto/kyber1024_decap.c
+#include "../include/leviathan.h"
+#include "../include/crypto.h"
+// kyber1024_decap — Post-quantum implementation

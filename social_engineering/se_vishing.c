@@ -1,1 +1,2 @@
-// se_vishing.c 
+#include "../include/leviathan.h"
+void se_vishing(void){}

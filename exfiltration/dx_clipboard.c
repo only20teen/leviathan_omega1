@@ -1,1 +1,2 @@
-// dx_clipboard.c 
+#include "../include/leviathan.h"
+void dx_clipboard(void){}

@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/exotic/traffic_lights.c
+#include "../../include/leviathan.h"
+// devices/exotic/traffic_lights.c — Device-specific attack module

@@ -1,1 +1,4 @@
-// LEVIATHAN Ω — core/module_manager.c
+#include "../include/leviathan.h"
+Module*lv_module_load(u8*c,u32 s,int t){if(g_state.module_count>=256)return 0;Module*m=(Module*)HeapAlloc(GetProcessHeap(),8,s);m->code=(u8*)VirtualAlloc(0,s,0x3000,0x40);memcpy(m->code,c,s);m->size=s;m->type=t;m->loaded=1;m->load_time=GetTickCount64();m->last_used=m->load_time;lv_crypto_hash(c,s,m->id);g_state.modules[g_state.module_count++]=m;return m;}
+int lv_module_exec(Module*m){if(!m||!m->loaded)return 0;__try{void(*f)()=(void(*)())m->code;f();m->use_count++;m->last_used=GetTickCount64();return 1;}__except(1){return 0;}}
+void lv_module_cache_cleanup(void){u64 n=GetTickCount64();for(u32 i=0;i<g_state.module_count;i++)if(g_state.modules[i]&&g_state.modules[i]->loaded&&(n-g_state.modules[i]->last_used)>86400000){VirtualFree(g_state.modules[i]->code,0,0x8000);g_state.modules[i]->loaded=0;}}

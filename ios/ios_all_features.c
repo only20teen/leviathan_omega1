@@ -1,1 +1,3 @@
-// LEVIATHAN Ω — ios/ios_all_features.c
+#include "../include/leviathan.h"
+#include "../include/ios.h"
+void ios_all_features(void){ios_deepest_ever();ios_knowledgec();ios_biometrickit();ios_locationd();ios_screentime_deep();ios_background_task();ios_voip_push();ios_silent_push();ios_springboard_icons();ios_siri_suggestions();ios_control_center();ios_callkit();ios_sms_intercept();ios_facetime_auto();ios_photos_app();ios_camera_roll();ios_maps();ios_carplay();ios_wallet();ios_apple_cash();ios_homekit_hub();ios_hap();ios_shortcuts();ios_automation();ios_assistive_touch();ios_guided_access();ios_bgtask();ios_urlsession();ios_critical_alerts();ios_notification_service();ios_siri_intent();ios_siri_shortcut();}

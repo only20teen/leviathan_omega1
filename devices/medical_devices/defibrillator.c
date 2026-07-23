@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/medical_devices/defibrillator.c
+#include "../../include/leviathan.h"
+// devices/medical_devices/defibrillator.c — Device-specific attack module

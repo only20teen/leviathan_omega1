@@ -1,1 +1,4 @@
-
+; LEVIATHAN OMEGA — lithography mask 6
+; GDSII layout for quantum chip fabrication
+; Layer 6: Phonon BEC
+; Fabrication: TSMC 16nm FinFET + Single-atom implantation

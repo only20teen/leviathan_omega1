@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — anti_forensics/clean_srum.c
+#include "../include/leviathan.h"
+void af_clean_srum(void){/* Forensic cleaner */}

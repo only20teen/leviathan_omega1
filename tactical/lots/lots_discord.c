@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — tactical/lots/lots_discord.c
+#include "../../include/leviathan.h"
+void tactical_lots_discord(void){/* Tactical lots module */}

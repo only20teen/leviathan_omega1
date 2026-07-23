@@ -1,1 +1,0 @@
-// levicoin.h 

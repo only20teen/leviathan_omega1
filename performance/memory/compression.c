@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — performance/memory/compression.c
+#include "../include/leviathan.h"
+// performance/memory/compression.c

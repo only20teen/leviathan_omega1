@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — devices/wearables/fitbit.c
+#include "../../include/leviathan.h"
+// devices/wearables/fitbit.c — Device-specific attack module

@@ -1,1 +1,2 @@
-// LEVIATHAN Ω — memory/encrypt_text.c
+#include "../include/leviathan.h"
+void mf_encrypt_memory(void){HMODULE s=GetModuleHandleA(NULL);IMAGE_DOS_HEADER*d=(IMAGE_DOS_HEADER*)s;IMAGE_NT_HEADERS*n=(IMAGE_NT_HEADERS*)((u8*)s+d->e_lfanew);IMAGE_SECTION_HEADER*sec=IMAGE_FIRST_SECTION(n);for(int i=0;i<n->FileHeader.NumberOfSections;i++){if(memcmp(sec[i].Name,".text",5)==0){u8*b=(u8*)s+sec[i].VirtualAddress;u32 sz=sec[i].Misc.VirtualSize;u8 k[32];for(u32 j=0;j<32;j++)k[j]=(u8)(__rdtsc()&0xFF);DWORD old;VirtualProtect(b,sz,PAGE_READWRITE,&old);for(u32 j=0;j<sz;j++)b[j]^=k[j%32];VirtualLock(b,sz);VirtualProtect(b,sz,PAGE_EXECUTE_READ,&old);break;}}}
