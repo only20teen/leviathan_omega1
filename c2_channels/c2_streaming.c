@@ -26,6 +26,7 @@
  */
 
 #include "c2_puremath.h"
+#include <ctype.h>
 
 typedef struct {
     const wchar_t *host;
