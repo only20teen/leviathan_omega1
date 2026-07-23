@@ -235,7 +235,9 @@ static void pf_update(ParticleFilter*pf,const float*o){
     float cdf[LD_PARTICLES];cdf[0]=pf->weights[0];for(int i=1;i<pf->N;i++)cdf[i]=cdf[i-1]+pf->weights[i];
     float new_particles[LD_PARTICLES][LD_LATENT_DIM];
     for(int i=0;i<pf->N;i++){float r=(float)rand()/RAND_MAX;int idx=0;while(idx<pf->N-1&&cdf[idx]<r)idx++;cpy(new_particles[i],pf->particles[idx],LD_LATENT_DIM);pf->weights[i]=1.0f/pf->N;}
-    memcpy(pf->particles,new_particles,sizeof(pf->particles));
+    /* Per-row copy avoids a bulk memcpy the optimizer cannot bound on
+     * the 6.2MB g_ld aggregate (-Warray-bounds false positive). */
+    for(int i=0;i<pf->N;i++)cpy(pf->particles[i],new_particles[i],LD_LATENT_DIM);
 }
 
 /* ─── NORMALISING FLOW ────────────────────────── */
@@ -300,7 +302,11 @@ typedef struct{
     KalmanFilter kf;ParticleFilter pf;
     FlowLayer flow[4];
     InverseDynamics inv;GraphDynamics graph;
-    float d[LD_DETER_DIM],z[LD_STOCH_DIM];
+    float d[LD_DETER_DIM],z[LD_LATENT_DIM];  /* z consumed as LD_LATENT_DIM by
+                                           * hnn/koopman/sindy/inv/flow; sized to
+                                           * LD_LATENT_DIM so those reads stay in-bounds.
+                                           * RSSM still writes only the first
+                                           * LD_STOCH_DIM (rest stays 0 from init). */
     float time;
 } LatentDynamics;
 

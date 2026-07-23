@@ -8,6 +8,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 #define QRNG_BUCKETS 256
 #define QRNG_SAMPLES 256
@@ -17,7 +18,7 @@ static u32 g_qrng_hist[QRNG_BUCKETS];
 void lv_role_qrng_bias(void) {
     /* Reset the histogram if this is a fresh analysis window. */
     static u64 last_run;
-    u64 now = GetTickCount64();
+    u64 now = lv_plat_now_ms();
     if (last_run == 0 || now - last_run > 5 * 60 * 1000) {
         for (u32 i = 0; i < QRNG_BUCKETS; i++) g_qrng_hist[i] = 0;
         last_run = now;

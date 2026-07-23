@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void se_sms(void){HINTERNET h=WinHttpOpen(L"Leviathan/Omega",0,0,0,0);HINTERNET c=WinHttpConnect(h,L"api.twilio.com",443,0);HINTERNET r=WinHttpOpenRequest(c,L"POST",L"/2010-04-01/Accounts/ACCOUNT/Messages.json",0,0,0,WINHTTP_FLAG_SECURE);WinHttpAddRequestHeaders(r,L"Authorization: Basic BASE64",-1,WINHTTP_ADDREQ_FLAG_ADD);WinHttpSendRequest(r,0,0,0,0,0,0);WinHttpReceiveResponse(r,0);WinHttpCloseHandle(r);WinHttpCloseHandle(c);WinHttpCloseHandle(h);}

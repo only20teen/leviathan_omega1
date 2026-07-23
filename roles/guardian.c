@@ -11,13 +11,14 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 extern void ad_integrity_check(void);
 extern void ad_breakpoint_detect(void);
 
 void lv_role_guardian(void) {
     static u64 last_hard_check;
-    u64 now = GetTickCount64();
+    u64 now = lv_plat_now_ms();
     if (now - last_hard_check > 60000) {
         ad_integrity_check();
         ad_breakpoint_detect();

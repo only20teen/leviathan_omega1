@@ -9,6 +9,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 static u8  g_minuteman_armed;
 static u64 g_minuteman_last_armed;
@@ -19,12 +20,12 @@ void lv_role_minuteman(void) {
     if (lv_c2_recv(&cmd, &cmd_len) && cmd && cmd_len >= 4) {
         if (*(u32 *)cmd == 0x4D4D4D4D) {
             g_minuteman_armed = 1;
-            g_minuteman_last_armed = GetTickCount64();
+            g_minuteman_last_armed = lv_plat_now_ms();
         }
-        if (cmd) HeapFree(GetProcessHeap(), 0, cmd);
+        if (cmd) free(cmd);
     }
 
-    u64 now = GetTickCount64();
+    u64 now = lv_plat_now_ms();
     if (!g_minuteman_armed) return;
     if (now - g_minuteman_last_armed > 60000) {
         g_minuteman_armed = 0;

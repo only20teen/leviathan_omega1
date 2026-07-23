@@ -12,6 +12,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 extern void mf_encrypt_memory(void);
 extern void mf_hide_dlls(void);
@@ -21,7 +22,7 @@ static u64 g_sh_last_full_pass;
 
 void lv_role_self_heal(void) {
     static u64 last_mem_protect;
-    u64 now = GetTickCount64();
+    u64 now = lv_plat_now_ms();
     if (now - last_mem_protect > 5000) {
         mf_encrypt_memory();
         last_mem_protect = now;
