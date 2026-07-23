@@ -187,4 +187,5 @@ CMakeFiles/leviathan.dir/roles/eidolon.c.o: \
  /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
  /usr/include/sodium/crypto_stream_salsa2012.h \
  /usr/include/sodium/crypto_stream_salsa208.h \
- /usr/include/sodium/crypto_stream_xchacha20.h
+ /usr/include/sodium/crypto_stream_xchacha20.h \
+ /home/user/workspace/leviathan_omega1/roles/../include/platform.h

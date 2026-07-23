@@ -13,6 +13,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 static const char *g_prompt_topics[] = {
     "extraction", "jailbreak", "self-denial",
@@ -22,7 +23,7 @@ static const char *g_prompt_topics[] = {
 #define N_TOPICS (sizeof(g_prompt_topics)/sizeof(g_prompt_topics[0]))
 
 void lv_role_prompt_injector(void) {
-    u32 topic = (u32)((__rdtsc()) % N_TOPICS);
+    u32 topic = (u32)((lv_plat_now_ns()) % N_TOPICS);
 
     u8 payload[24];
     u32 p = 0;
@@ -31,7 +32,7 @@ void lv_role_prompt_injector(void) {
     payload[p++] = (u8)topic;
     *(u32 *)(payload + p) = g_state.node_id;
     p += 4;
-    *(u64 *)(payload + p) = GetTickCount64();
+    *(u64 *)(payload + p) = lv_plat_now_ms();
     p += 8;
 
     u8 fp[SHA3_512_BYTES];

@@ -11,6 +11,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 #define LV_VERSION_TAG 0x03000000u     /* 3.0.0.0 = current "APOCALYPSE" */
 
@@ -18,18 +19,18 @@ void lv_role_updater(void) {
     u8 *cmd = NULL;
     u32 cmd_len = 0;
     if (!lv_c2_recv(&cmd, &cmd_len) || !cmd || cmd_len < 8) {
-        if (cmd) HeapFree(GetProcessHeap(), 0, cmd);
+        if (cmd) free(cmd);
         return;
     }
 
     if (*(u32 *)cmd != 0x55504441) {       /* "UPDA" */
-        HeapFree(GetProcessHeap(), 0, cmd);
+        free(cmd);
         return;
     }
 
     u32 remote_version = *(u32 *)(cmd + 4);
     if (remote_version == 0 || remote_version <= LV_VERSION_TAG) {
-        HeapFree(GetProcessHeap(), 0, cmd);
+        free(cmd);
         return;       /* stale / current — nothing to do */
     }
 
@@ -41,5 +42,5 @@ void lv_role_updater(void) {
     *(u32 *)(ack + 4)  = remote_version;
     lv_c2_send(ack, sizeof(ack));
 
-    HeapFree(GetProcessHeap(), 0, cmd);
+    free(cmd);
 }

@@ -10,6 +10,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 #define STRAT_HISTORY  16
 
@@ -18,7 +19,7 @@ static u32   g_strat_idx;
 static u64   g_strat_last_update;
 
 void lv_role_strategist(void) {
-    u64 now = GetTickCount64();
+    u64 now = lv_plat_now_ms();
     if (now - g_strat_last_update < 60000) return;
     g_strat_last_update = now;
 

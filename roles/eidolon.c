@@ -11,6 +11,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 static u32 g_eidolon_fake_id;
 
@@ -27,7 +28,7 @@ void lv_role_eidolon(void) {
     p += 4;
     *(u32 *)(fake_beacon + p) = 0x434F434B;       /* fake "cocky" proto-tag */
     p += 4;
-    *(u64 *)(fake_beacon + p) = GetTickCount64();
+    *(u64 *)(fake_beacon + p) = lv_plat_now_ms();
     p += 8;
 
     const u8 *tail = (const u8 *)"cmd.exe /c calc.exe";
@@ -37,6 +38,6 @@ void lv_role_eidolon(void) {
         p += tlen;
     }
 
-    int chan = (int)((GetTickCount64() / 60000) % 7);
+    int chan = (int)((lv_plat_now_ms() / 60000) % 7);
     lv_stego_send(fake_beacon, p, chan);
 }

@@ -2480,8 +2480,9 @@ CMakeFiles/leviathan.dir/ai_parasite/federated_poisoning.c.o: ../ai_parasite/fed
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
   /usr/include/sodium/crypto_stream_xchacha20.h \
-  ../include/ai_parasite.h \
-  ../include/leviathan.h
+  ../include/platform.h \
+  ../include/leviathan.h \
+  ../include/ai_parasite.h
 
 CMakeFiles/leviathan.dir/c2_channels/c2_cicd.c.o: ../c2_channels/c2_cicd.c \
   /usr/include/stdc-predef.h \
@@ -5755,7 +5756,8 @@ CMakeFiles/leviathan.dir/roles/behemoth.c.o: ../roles/behemoth.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/eidolon.c.o: ../roles/eidolon.c \
   /usr/include/stdc-predef.h \
@@ -5964,7 +5966,8 @@ CMakeFiles/leviathan.dir/roles/eidolon.c.o: ../roles/eidolon.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/evolution.c.o: ../roles/evolution.c \
   /usr/include/stdc-predef.h \
@@ -6173,7 +6176,8 @@ CMakeFiles/leviathan.dir/roles/evolution.c.o: ../roles/evolution.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/fraud_weaver.c.o: ../roles/fraud_weaver.c \
   /usr/include/stdc-predef.h \
@@ -6591,7 +6595,8 @@ CMakeFiles/leviathan.dir/roles/guardian.c.o: ../roles/guardian.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/influence_matrix.c.o: ../roles/influence_matrix.c \
   /usr/include/stdc-predef.h \
@@ -6800,7 +6805,8 @@ CMakeFiles/leviathan.dir/roles/influence_matrix.c.o: ../roles/influence_matrix.c
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/jtag_creeper.c.o: ../roles/jtag_creeper.c \
   /usr/include/stdc-predef.h \
@@ -7218,7 +7224,8 @@ CMakeFiles/leviathan.dir/roles/mcp_server.c.o: ../roles/mcp_server.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/memetic_mutator.c.o: ../roles/memetic_mutator.c \
   /usr/include/stdc-predef.h \
@@ -7427,7 +7434,8 @@ CMakeFiles/leviathan.dir/roles/memetic_mutator.c.o: ../roles/memetic_mutator.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/minuteman.c.o: ../roles/minuteman.c \
   /usr/include/stdc-predef.h \
@@ -7636,7 +7644,8 @@ CMakeFiles/leviathan.dir/roles/minuteman.c.o: ../roles/minuteman.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/narrative_warfare.c.o: ../roles/narrative_warfare.c \
   /usr/include/stdc-predef.h \
@@ -8054,7 +8063,8 @@ CMakeFiles/leviathan.dir/roles/necromancer.c.o: ../roles/necromancer.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/overmind.c.o: ../roles/overmind.c \
   /usr/include/stdc-predef.h \
@@ -8472,7 +8482,8 @@ CMakeFiles/leviathan.dir/roles/prompt_injector.c.o: ../roles/prompt_injector.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/prophet.c.o: ../roles/prophet.c \
   /usr/include/stdc-predef.h \
@@ -8681,7 +8692,8 @@ CMakeFiles/leviathan.dir/roles/prophet.c.o: ../roles/prophet.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/qkd_eavesdrop.c.o: ../roles/qkd_eavesdrop.c \
   /usr/include/stdc-predef.h \
@@ -8890,7 +8902,8 @@ CMakeFiles/leviathan.dir/roles/qkd_eavesdrop.c.o: ../roles/qkd_eavesdrop.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/qrng_bias.c.o: ../roles/qrng_bias.c \
   /usr/include/stdc-predef.h \
@@ -9099,7 +9112,8 @@ CMakeFiles/leviathan.dir/roles/qrng_bias.c.o: ../roles/qrng_bias.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/reward_hacker.c.o: ../roles/reward_hacker.c \
   /usr/include/stdc-predef.h \
@@ -9517,7 +9531,8 @@ CMakeFiles/leviathan.dir/roles/self_heal.c.o: ../roles/self_heal.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/strategist.c.o: ../roles/strategist.c \
   /usr/include/stdc-predef.h \
@@ -9726,7 +9741,8 @@ CMakeFiles/leviathan.dir/roles/strategist.c.o: ../roles/strategist.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/updater.c.o: ../roles/updater.c \
   /usr/include/stdc-predef.h \
@@ -9935,7 +9951,8 @@ CMakeFiles/leviathan.dir/roles/updater.c.o: ../roles/updater.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/roles/vibeware.c.o: ../roles/vibeware.c \
   /usr/include/stdc-predef.h \
@@ -10353,7 +10370,8 @@ CMakeFiles/leviathan.dir/roles/viral_template.c.o: ../roles/viral_template.c \
   /usr/include/sodium/crypto_pwhash_scryptsalsa208sha256.h \
   /usr/include/sodium/crypto_stream_salsa2012.h \
   /usr/include/sodium/crypto_stream_salsa208.h \
-  /usr/include/sodium/crypto_stream_xchacha20.h
+  /usr/include/sodium/crypto_stream_xchacha20.h \
+  ../include/platform.h
 
 CMakeFiles/leviathan.dir/stego/stego_main.c.o: ../stego/stego_main.c \
   /usr/include/stdc-predef.h \

@@ -8,6 +8,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 #define PROPHET_HISTORY  32
 
@@ -40,7 +41,7 @@ void lv_role_prophet(void) {
     float score = lv_ai_anomaly_check(features);
 
     if (score > 0.5f) {
-        g_prophet_times[g_prophet_idx % PROPHET_HISTORY] = GetTickCount64();
+        g_prophet_times[g_prophet_idx % PROPHET_HISTORY] = lv_plat_now_ms();
         g_prophet_idx++;
         g_prophet_init = 1;
     }
@@ -50,7 +51,7 @@ void lv_role_prophet(void) {
     u64 predicted = predict_next_event();
     if (predicted == 0) return;
 
-    u64 now = GetTickCount64();
+    u64 now = lv_plat_now_ms();
     if (predicted <= now) return;
 
     if (predicted - now < 90000 && g_state.mode == MODE_ACTIVE) {

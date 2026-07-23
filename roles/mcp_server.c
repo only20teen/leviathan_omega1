@@ -8,6 +8,7 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 enum {
     MCP_ROUTE_INFER = 0x4D435000,   /* "MCP\0" — LLM infer request */
@@ -19,7 +20,7 @@ void lv_role_mcp_server(void) {
     u8 *req = NULL;
     u32 req_len = 0;
     if (!lv_c2_recv(&req, &req_len) || !req || req_len < 4) {
-        if (req) HeapFree(GetProcessHeap(), 0, req);
+        if (req) free(req);
         return;
     }
 
@@ -61,5 +62,5 @@ void lv_role_mcp_server(void) {
     }
 
     if (rlen > 0) lv_c2_send(reply, rlen);
-    HeapFree(GetProcessHeap(), 0, req);
+    free(req);
 }

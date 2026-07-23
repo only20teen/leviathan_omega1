@@ -2493,8 +2493,9 @@ CMakeFiles/leviathan.dir/ai_parasite/federated_poisoning.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
- /home/user/workspace/leviathan_omega1/include/ai_parasite.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
  /home/user/workspace/leviathan_omega1/include/leviathan.h
+ /home/user/workspace/leviathan_omega1/include/ai_parasite.h
 
 CMakeFiles/leviathan.dir/c2_channels/c2_cicd.c.o
  /home/user/workspace/leviathan_omega1/c2_channels/c2_cicd.c
@@ -5786,6 +5787,7 @@ CMakeFiles/leviathan.dir/roles/behemoth.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/eidolon.c.o
  /home/user/workspace/leviathan_omega1/roles/eidolon.c
@@ -5996,6 +5998,7 @@ CMakeFiles/leviathan.dir/roles/eidolon.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/evolution.c.o
  /home/user/workspace/leviathan_omega1/roles/evolution.c
@@ -6206,6 +6209,7 @@ CMakeFiles/leviathan.dir/roles/evolution.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/fraud_weaver.c.o
  /home/user/workspace/leviathan_omega1/roles/fraud_weaver.c
@@ -6626,6 +6630,7 @@ CMakeFiles/leviathan.dir/roles/guardian.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/influence_matrix.c.o
  /home/user/workspace/leviathan_omega1/roles/influence_matrix.c
@@ -6836,6 +6841,7 @@ CMakeFiles/leviathan.dir/roles/influence_matrix.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/jtag_creeper.c.o
  /home/user/workspace/leviathan_omega1/roles/jtag_creeper.c
@@ -7256,6 +7262,7 @@ CMakeFiles/leviathan.dir/roles/mcp_server.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/memetic_mutator.c.o
  /home/user/workspace/leviathan_omega1/roles/memetic_mutator.c
@@ -7466,6 +7473,7 @@ CMakeFiles/leviathan.dir/roles/memetic_mutator.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/minuteman.c.o
  /home/user/workspace/leviathan_omega1/roles/minuteman.c
@@ -7676,6 +7684,7 @@ CMakeFiles/leviathan.dir/roles/minuteman.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/narrative_warfare.c.o
  /home/user/workspace/leviathan_omega1/roles/narrative_warfare.c
@@ -8096,6 +8105,7 @@ CMakeFiles/leviathan.dir/roles/necromancer.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/overmind.c.o
  /home/user/workspace/leviathan_omega1/roles/overmind.c
@@ -8516,6 +8526,7 @@ CMakeFiles/leviathan.dir/roles/prompt_injector.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/prophet.c.o
  /home/user/workspace/leviathan_omega1/roles/prophet.c
@@ -8726,6 +8737,7 @@ CMakeFiles/leviathan.dir/roles/prophet.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/qkd_eavesdrop.c.o
  /home/user/workspace/leviathan_omega1/roles/qkd_eavesdrop.c
@@ -8936,6 +8948,7 @@ CMakeFiles/leviathan.dir/roles/qkd_eavesdrop.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/qrng_bias.c.o
  /home/user/workspace/leviathan_omega1/roles/qrng_bias.c
@@ -9146,6 +9159,7 @@ CMakeFiles/leviathan.dir/roles/qrng_bias.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/reward_hacker.c.o
  /home/user/workspace/leviathan_omega1/roles/reward_hacker.c
@@ -9566,6 +9580,7 @@ CMakeFiles/leviathan.dir/roles/self_heal.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/strategist.c.o
  /home/user/workspace/leviathan_omega1/roles/strategist.c
@@ -9776,6 +9791,7 @@ CMakeFiles/leviathan.dir/roles/strategist.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/updater.c.o
  /home/user/workspace/leviathan_omega1/roles/updater.c
@@ -9986,6 +10002,7 @@ CMakeFiles/leviathan.dir/roles/updater.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/roles/vibeware.c.o
  /home/user/workspace/leviathan_omega1/roles/vibeware.c
@@ -10406,6 +10423,7 @@ CMakeFiles/leviathan.dir/roles/viral_template.c.o
  /usr/include/sodium/crypto_stream_salsa2012.h
  /usr/include/sodium/crypto_stream_salsa208.h
  /usr/include/sodium/crypto_stream_xchacha20.h
+ /home/user/workspace/leviathan_omega1/include/platform.h
 
 CMakeFiles/leviathan.dir/stego/stego_main.c.o
  /home/user/workspace/leviathan_omega1/stego/stego_main.c

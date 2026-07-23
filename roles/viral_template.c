@@ -11,10 +11,11 @@
  */
 
 #include "../include/roles.h"
+#include "../include/platform.h"
 
 void lv_role_viral_template(void) {
     /* Build a feature vector from current state + RDTSC for jitter. */
-    u64 tsc = __rdtsc();
+    u64 tsc = lv_plat_now_ns();
     float features[4] = {
         (float)(tsc & 0xFF) / 256.0f,
         g_state.threat_level,
