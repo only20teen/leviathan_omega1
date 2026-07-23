@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void lv_init(void){LV_ZERO_MEM(&g_state,sizeof(GlobalState));LV_ZERO_MEM(&g_crypto,sizeof(LVCrypto));lv_entropy_init();lv_crypto_init();lv_crypto_generate_keys();memcpy(g_state.master_key,g_crypto.kyber.ss,32);g_state.node_id=(u32)(lv_get_entropy()&0xFFFFFFFF);g_state.boot_time=GetTickCount64();g_state.mode=MODE_ACTIVE;g_state.threat_level=0.0f;g_state.opsec_level=1.0f;}

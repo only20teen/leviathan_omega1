@@ -1,0 +1,1 @@
+/usr/bin/cc -O3 -DNDEBUG -Wl,--gc-sections CMakeFiles/lv_core.dir/core/main_linux.c.o -o lv_core  libleviathan.a -lsodium 

