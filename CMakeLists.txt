@@ -24,22 +24,24 @@ endif()
 
 include_directories(include)
 include_directories(network)
-include_directories(network/transports)
 
 # ═══════════════════════════════════════════════════════════════════════════
-# HONEST V1 SOURCE SET
+# HONEST SOURCE SET — folder-reduced layout
 #
-# Only files that compile cleanly with -Wall -Wextra are in the build. The full
-# 190-file set lives in the tree, but 122 of them reference struct fields / types
-# that don't match their declarations (LLM-generated drift; see PHASE_LOG.md).
-# They are tracked in tests/status.csv as BROKEN-PENDING and rebuilt one at a
-# time. This is the "no file ships unless it compiles" rule from the plan.
+# Only files that compile cleanly with -Wall -Wextra are in the build. The
+# ~140 non-building files (BROKEN-PENDING / WIN32-ONLY / decorative stubs) live
+# under _excluded/<origpath>/ for reference and are NOT compiled. See STATUS.md.
+#
+# Tree: ai/ core/ roles/ exploits/ network/ tests/ include/
 # ═══════════════════════════════════════════════════════════════════════════
 set(LEVIATHAN_SOURCES
+    # core — crypto, bootstrap, globals, platform HAL, abyss stub
     core/crypto.c
     core/bootstrap_linux.c
     core/globals_linux.c
-    platform/linux.c
+    core/platform_linux.c
+    core/crypto_abyss.c
+    # ai
     ai/ai_main.c
     ai/autoencoder.c
     ai/gan_traffic.c
@@ -52,19 +54,21 @@ set(LEVIATHAN_SOURCES
     ai/world_models/curiosity_drive.c
     ai/world_models/dream_planning.c
     ai/world_models/latent_dynamics.c
-    ai_parasite/federated_poisoning.c
-    c2_channels/c2_cicd.c
-    c2_channels/c2_cloud.c
-    c2_channels/c2_darkgit.c
-    c2_channels/c2_forum.c
-    c2_channels/c2_gaming.c
-    c2_channels/c2_mastodon.c
-    c2_channels/c2_package.c
-    c2_channels/c2_streaming.c
-    crypto/crypto_main.c
-    exploits/memory_corruption/srop.c
-    propagation/prop_main.c
-    stego/stego_main.c
+    ai/federated_poisoning.c
+    # network — c2 channels + stego + propagation
+    network/c2_cicd.c
+    network/c2_cloud.c
+    network/c2_darkgit.c
+    network/c2_forum.c
+    network/c2_gaming.c
+    network/c2_mastodon.c
+    network/c2_package.c
+    network/c2_streaming.c
+    network/stego_main.c
+    network/prop_main.c
+    # exploits
+    exploits/srop.c
+    # roles
     roles/architect.c
     roles/behemoth.c
     roles/eidolon.c
