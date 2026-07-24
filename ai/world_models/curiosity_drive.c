@@ -544,7 +544,11 @@ void ai_curiosity_init(void) {
     g_engine.num_modules = CD_MAX_ALGOS;
     for (int i = 0; i < CD_MAX_ALGOS; i++) {
         curiosity_module *m = &g_engine.modules[i];
-        strncpy(m->name, registry[i].name, 31);
+        /* bounded copy: at most 31 bytes, then NUL-terminate (m->name is char[32]).
+         * Using memcpy (not strncpy/snprintf) so -Wstringop-truncation /
+         * -Wformat-truncation don't fire on the deliberate truncation. */
+        size_t nl = strlen(registry[i].name); if (nl > 31) nl = 31;
+        memcpy(m->name, registry[i].name, nl); m->name[nl] = '\0';
         m->weight = 1.0f / CD_MAX_ALGOS;
         m->recency = 0.0f;
         atomic_init(&m->call_count, 0);
