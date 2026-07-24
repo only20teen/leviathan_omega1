@@ -26,7 +26,7 @@
  *   - GitLab CI (gitlab.com/api/v4/projects/.../jobs/artifacts)
  *   - CircleCI (circleci.com/api/v2/project/.../artifacts)
  *   - Azure DevOps (dev.azure.com/.../_apis/build/builds/.../artifacts)
- *   - Jenkins (jenkins.io/job/.../artifact/*)
+ *   - Jenkins (jenkins.io/job/.../artifact/<glob>)
  */
 
 #include "c2_puremath.h"
